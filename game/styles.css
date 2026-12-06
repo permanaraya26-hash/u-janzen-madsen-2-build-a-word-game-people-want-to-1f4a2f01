@@ -1,0 +1,252 @@
+/* CHAINLIGHT — night lantern festival: deep indigo sky, warm gold light,
+   big readable letters. One stylesheet for every screen; the game is DOM,
+   so the layout is plain flexbox and the lanterns are emoji with a glow. */
+
+:root {
+  --night: #14102e;
+  --night-2: #1e1845;
+  --panel: #241d55;
+  --panel-line: #4a3f8f;
+  --gold: #ffc94d;
+  --gold-soft: #ffe08a;
+  --ember: #ff8a3d;
+  --ink: #f5efe0;
+  --muted: #b9b0e0;
+  --good: #7be495;
+  --bad: #ff7a7a;
+  --button: #3a2f7a;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: radial-gradient(1200px 700px at 50% -10%, #2c2366 0%, var(--night) 60%);
+  color: var(--ink);
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  padding: 28px 16px 40px;
+}
+
+#app { width: min(980px, 100%); }
+
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.panel {
+  background: linear-gradient(180deg, var(--panel) 0%, var(--night-2) 100%);
+  border: 2px solid var(--panel-line);
+  border-radius: 18px;
+  padding: 28px 32px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+}
+
+.kicker {
+  margin: 0 0 6px;
+  color: var(--gold);
+  font-family: Verdana, sans-serif;
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.game-title {
+  margin: 0;
+  font-size: 72px;
+  line-height: 1;
+  letter-spacing: 6px;
+  color: var(--gold-soft);
+  text-shadow: 0 0 26px rgba(255, 201, 77, 0.55);
+}
+
+.tagline { margin: 10px 0 0; font-size: 20px; font-style: italic; color: var(--muted); }
+
+.lanterns {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 22px 0 8px;
+  font-size: 34px;
+  line-height: 1;
+}
+
+.lantern.dark { opacity: 0.22; filter: grayscale(1); }
+.lantern.lit { filter: drop-shadow(0 0 10px rgba(255, 201, 77, 0.9)); }
+
+.best-line { text-align: center; color: var(--muted); font-size: 17px; }
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.small-row { margin-top: 16px; }
+
+.button {
+  font-family: Verdana, sans-serif;
+  font-size: 16px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  border: 2px solid var(--panel-line);
+  background: var(--button);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.button:hover { border-color: var(--gold); }
+.button.primary { background: var(--gold); border-color: var(--gold); color: #241600; font-weight: bold; }
+.button.primary:hover { background: var(--gold-soft); }
+
+.tiny-rules {
+  max-width: 640px;
+  margin: 22px auto 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* How to play */
+.howto-panel h2 { margin: 0 0 8px; font-size: 34px; color: var(--gold-soft); }
+.howto-panel h3 { margin: 18px 0 4px; font-size: 20px; color: var(--gold); }
+.howto-panel p, .howto-panel li { font-size: 17px; line-height: 1.55; }
+.howto-panel ul { margin: 6px 0; padding-left: 22px; }
+
+/* Play screen */
+.hud {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.hud-item {
+  flex: 1;
+  min-width: 120px;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--panel-line);
+  border-radius: 10px;
+  padding: 8px 6px;
+}
+
+.hud-label {
+  display: block;
+  font-family: Verdana, sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+.hud-value { font-size: 28px; font-weight: bold; color: var(--gold-soft); }
+.hud-value.urgent { color: var(--bad); }
+
+.glow-line { text-align: center; color: var(--muted); font-size: 16px; margin: 4px 0 0; }
+
+.glow-letter {
+  display: inline-block;
+  min-width: 30px;
+  padding: 2px 6px;
+  margin: 0 2px;
+  border-radius: 6px;
+  background: var(--gold);
+  color: #241600;
+  font-weight: bold;
+  font-size: 18px;
+  box-shadow: 0 0 12px rgba(255, 201, 77, 0.7);
+}
+
+.chain-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-height: 64px;
+  margin: 18px 0 6px;
+  padding: 14px;
+  border: 2px dashed var(--panel-line);
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.chain-empty { margin: 0; color: var(--muted); font-style: italic; }
+
+.chain-word {
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--gold);
+  color: #241600;
+  font-size: 22px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.chain-arrow { color: var(--gold); font-size: 22px; }
+
+.next-letter { text-align: center; font-size: 19px; margin: 10px 0 0; }
+
+.required-letter {
+  display: inline-block;
+  min-width: 38px;
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: var(--ember);
+  color: #fff;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.word-entry {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+#word-input {
+  flex: 1;
+  min-width: 200px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 2px solid var(--panel-line);
+  background: #120e28;
+  color: var(--ink);
+  font-size: 24px;
+  font-family: Georgia, serif;
+  letter-spacing: 2px;
+  text-transform: lowercase;
+}
+
+#word-input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(255, 201, 77, 0.35); }
+
+.feedback {
+  min-height: 26px;
+  margin: 14px 0 0;
+  font-size: 18px;
+  text-align: center;
+}
+
+.feedback.good { color: var(--good); }
+.feedback.bad { color: var(--bad); }
+
+.scored-line { text-align: center; color: var(--muted); font-size: 15px; margin: 4px 0 0; }
+
+/* End screen */
+.end-panel h2 { margin: 0; font-size: 30px; color: var(--gold-soft); }
+.final-score { font-size: 26px; margin: 14px 0 0; }
+.results-list { font-size: 18px; line-height: 1.7; margin: 18px 0 0; padding-left: 22px; }
+.results-list li { overflow-wrap: anywhere; }
